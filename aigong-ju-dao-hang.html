@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="AI工具导航：按对话、绘图、视频、编程、音频、搜索办公分类整理常用AI工具官网入口。" />
+<link rel="icon" href="data:," />
+<title>AI工具导航</title>
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
+    --text:#e8ecf4; --muted:#98a2b8; --faint:#6b7590;
+    --accent:#4ade80; --accent-ink:#06240f; --link:#7dd3fc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  /* ---------- 顶栏 ---------- */
+  header.top{
+    position:sticky;top:0;z-index:30;
+    background:rgba(11,14,20,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{display:flex;align-items:center;gap:16px;min-height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+  .brand .mark{
+    width:30px;height:30px;border-radius:8px;flex:none;
+    background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.02em;
+  }
+  .top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .top nav a{
+    padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  .top nav a:hover{color:var(--text);background:var(--panel2)}
+
+  /* ---------- 头部 / 搜索 ---------- */
+  .hero{padding:44px 0 26px;text-align:center}
+  .hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,42px);letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:0 auto;color:var(--muted);max-width:560px;font-size:15px}
+  .search{
+    margin:26px auto 0;max-width:620px;display:flex;align-items:center;gap:10px;
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:6px 6px 6px 20px;
+  }
+  .search:focus-within{border-color:var(--accent)}
+  .search svg{flex:none;color:var(--faint)}
+  .search input{
+    flex:1;min-width:0;background:none;border:0;color:var(--text);
+    font-size:16px;min-height:40px;outline:none;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search button{
+    flex:none;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+    font-weight:700;padding:0 22px;min-height:42px;
+  }
+  .stats{margin-top:16px;color:var(--faint);font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .stats b{color:var(--muted);font-weight:600}
+
+  /* ---------- 广告位 ---------- */
+  .ad{
+    border:1.5px dashed #2e3850;border-radius:var(--radius);
+    background:repeating-linear-gradient(45deg,#10141d 0 14px,#0e1219 14px 28px);
+    display:grid;place-items:center;text-align:center;padding:18px;
+    color:var(--faint);
+  }
+  .ad .ad-tag{
+    display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--faint);
+    border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:8px;
+  }
+  .ad .ad-size{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--muted)}
+  .ad .ad-note{font-size:12.5px;margin-top:4px}
+  .ad a{display:block;width:100%}
+  .ad img{max-width:100%;height:auto;display:block;border-radius:8px;margin:0 auto}
+  .ad-banner{min-height:104px;margin:6px 0 26px}
+  .ad-feed{min-height:118px;margin:26px 0}
+  .ad-side{min-height:250px}
+  .ad-side-tall{min-height:420px}
+
+  /* ---------- 分类筛选 ---------- */
+  .filters{
+    position:sticky;top:58px;z-index:20;
+    background:rgba(11,14,20,.94);backdrop-filter:blur(10px);
+    padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{
+    border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:999px;padding:0 16px;min-height:38px;font-size:14px;
+  }
+  .chip:hover{color:var(--text);border-color:#33405c}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  .chip .n{font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.75;margin-left:5px}
+  .region{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- 布局 ---------- */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;padding-bottom:10px}
+  aside.side{position:sticky;top:128px;display:grid;gap:18px}
+  .side-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .side-box h3{margin:0 0 10px;font-size:15px}
+  .side-box p{margin:0;color:var(--muted);font-size:13.5px}
+  .side-box ul{margin:0;padding:0;list-style:none}
+  .side-box li a{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:9px 2px;min-height:38px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);
+  }
+  .side-box li:last-child a{border-bottom:0}
+  .side-box li a:hover{color:var(--accent)}
+  .side-box li .cnt{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--faint)}
+
+  /* ---------- 分类区块与卡片 ---------- */
+  section.cat{padding:26px 0 6px;scroll-margin-top:128px}
+  .cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .cat-head .ico{
+    width:34px;height:34px;border-radius:9px;flex:none;align-self:center;
+    background:var(--panel2);border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--accent);
+  }
+  .cat-head h2{margin:0;font-size:20px}
+  .cat-head .desc{color:var(--faint);font-size:13.5px}
+  .cat-head .cnt{margin-left:auto;color:var(--faint);font-size:13px;font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+  .card{
+    display:flex;flex-direction:column;gap:8px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;min-height:132px;
+    transition:border-color .15s ease,transform .15s ease,background .15s ease;
+  }
+  .card:hover{border-color:#3a4767;background:var(--panel2);transform:translateY(-2px)}
+  .card-top{display:flex;align-items:center;gap:12px}
+  .avatar{
+    width:42px;height:42px;border-radius:11px;flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:16px;color:#0b0e14;
+  }
+  .card h3{margin:0;font-size:16.5px;line-height:1.3}
+  .card .host{color:var(--faint);font-size:12px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+  .card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-size:11.5px;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:2px 9px;background:#0e1219;
+  }
+  .tag.hot{color:var(--accent);border-color:#1f4d30}
+  .card .go{color:var(--link);font-size:13px;font-weight:600}
+  .empty{
+    display:none;text-align:center;color:var(--muted);
+    border:1px dashed var(--line);border-radius:var(--radius);padding:44px 20px;margin:26px 0;
+  }
+  .empty.show{display:block}
+  .empty button{
+    margin-top:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+    border-radius:999px;padding:0 20px;min-height:40px;
+  }
+
+  /* ---------- 说明 / 页脚 ---------- */
+  details.how{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:6px 20px;margin:30px 0 8px;
+  }
+  details.how summary{
+    cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;
+    display:flex;align-items:center;
+  }
+  details.how .body{color:var(--muted);font-size:14px;padding-bottom:16px}
+  details.how code{
+    font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--accent);
+    background:#0e1219;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+  }
+  details.how ol{margin:8px 0;padding-left:22px}
+  details.how li{margin:7px 0}
+  .dl-btn{
+    border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);
+    font-weight:700;padding:0 20px;min-height:44px;margin-top:8px;
+  }
+  footer{
+    border-top:1px solid var(--line);margin-top:34px;padding:26px 0 40px;
+    color:var(--faint);font-size:13px;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  .ad-bottom{min-height:104px;margin-top:22px}
+
+  @media (max-width:960px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    aside.side{position:static;grid-template-columns:1fr 1fr}
+    .ad-side-tall{min-height:250px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .top nav{display:none}
+    .hero{padding:30px 0 20px}
+    .filters{top:58px}
+    .region{margin-left:0}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+    .card{padding:14px;min-height:150px}
+    .avatar{width:36px;height:36px;font-size:14px}
+    .card h3{font-size:15px}
+    .card .host{display:none}
+    aside.side{grid-template-columns:1fr}
+    .cat-head .desc{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card{transition:none}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="AI工具导航 首页"><span class="mark">AI</span>AI工具导航</a>
+    <nav aria-label="分类导航" id="topNav"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>常用 <em>AI 工具</em>，一页直达</h1>
+    <p>按用途分类整理官网入口，点卡片直接打开。搜名字或用途，也能快速定位。</p>
+    <form class="search" id="searchForm" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索工具，如：豆包 / 绘图 / 写代码" aria-label="搜索AI工具" autocomplete="off" />
+      <button type="submit">搜索</button>
+    </form>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <!-- 广告位 1：顶部横幅，建议尺寸 728×90（手机端自动缩放） -->
+  <div class="ad ad-banner" data-ad="top" role="complementary" aria-label="广告位"></div>
+
+  <div class="filters">
+    <div class="chips" id="catChips" role="group" aria-label="按分类筛选"></div>
+  </div>
+
+  <div class="layout">
+    <main id="main">
+      <div id="sections"></div>
+      <div class="empty" id="empty">
+        <div>没有找到匹配的工具，换个关键词试试。</div>
+        <button type="button" id="resetBtn">清除筛选</button>
+      </div>
+
+      <details class="how">
+        <summary>站长说明：怎么换广告、加工具</summary>
+        <div class="body">
+          <ol>
+            <li><b>换广告：</b>打开本页代码，找到脚本顶部的 <code>AD_CONFIG</code>，把对应广告位的 <code>img</code>（图片地址）、<code>link</code>（点击跳转地址）、<code>alt</code>（说明文字）填上即可；留空则显示占位框。接广告联盟时，把联盟代码粘贴到 HTML 里对应的 <code>data-ad</code> 区域。</li>
+            <li><b>加工具：</b>在脚本的 <code>TOOLS</code> 数组里照格式加一行：名称、分类、简介、官网地址、标签，页面自动生成卡片并更新数量。</li>
+            <li><b>部署：</b>本站是单个 HTML 文件，无需服务器和数据库。下载后改名为 <code>index.html</code>，传到任意静态托管（GitHub Pages、Cloudflare Pages、自己的服务器）就能上线。</li>
+          </ol>
+          <button class="dl-btn" type="button" id="downloadBtn">下载本页代码（单文件 HTML）</button>
+        </div>
+      </details>
+    </main>
+
+    <aside class="side">
+      <!-- 广告位 2：侧边栏，建议尺寸 300×250 -->
+      <div class="ad ad-side" data-ad="side" role="complementary" aria-label="广告位"></div>
+      <div class="side-box">
+        <h3>分类目录</h3>
+        <ul id="sideCats"></ul>
+      </div>
+      <!-- 广告位 3：侧边栏长图，建议尺寸 300×600 -->
+      <div class="ad ad-side-tall" data-ad="sideTall" role="complementary" aria-label="广告位"></div>
+      <div class="side-box">
+        <h3>使用提示</h3>
+        <p>卡片直达各工具官网。免费额度、会员价格和地区可用性以官网当页说明为准，登录付款前认准域名，谨防仿冒站。</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 广告位 4：底部横幅，建议尺寸 728×90 -->
+  <div class="ad ad-bottom" data-ad="bottom" role="complementary" aria-label="广告位"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>AI工具导航 · 工具名称与商标归各自公司所有，本站仅做入口整理</span>
+    <span id="footCount"></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   站长配置区（改这里就行，不用动下面的代码）
+   ============================================================ */
+
+// 广告位配置：填 img + link 后自动显示广告图，留空显示占位框
+var AD_CONFIG = {
+  top:      { img: "", link: "", alt: "", size: "728 × 90",  note: "顶部横幅广告位" },
+  side:     { img: "", link: "", alt: "", size: "300 × 250", note: "侧边栏广告位" },
+  sideTall: { img: "", link: "", alt: "", size: "300 × 600", note: "侧边栏长图广告位" },
+  bottom:   { img: "", link: "", alt: "", size: "728 × 90",  note: "底部横幅广告位" }
+};
+
+// 分类：id 供工具引用，name 显示名，desc 一句话说明
+var CATEGORIES = [
+  { id: "chat",   name: "AI 对话",   desc: "问答、写作、读文档" },
+  { id: "image",  name: "AI 绘图",   desc: "文生图、海报、修图" },
+  { id: "video",  name: "AI 视频",   desc: "文生视频、剪辑" },
+  { id: "code",   name: "AI 编程",   desc: "写代码、改 Bug" },
+  { id: "audio",  name: "AI 音频",   desc: "写歌、配音、克隆声音" },
+  { id: "search", name: "搜索办公",  desc: "AI 搜索、写作校对" }
+];
+
+// 工具列表：加工具就照格式加一行
+// region: "cn" 国内 / "global" 海外；tags 里写 "热门" 会高亮显示
+var TOOLS = [
+  // ---- AI 对话 ----
+  { name:"豆包", cat:"chat", region:"cn", url:"https://doubao.com/chat",
+    desc:"字节跳动旗下智能助手，日常问答、写作、语音聊天都顺手。", tags:["热门","中文友好"] },
+  { name:"DeepSeek", cat:"chat", region:"cn", url:"https://chat.deepseek.com/",
+    desc:"深度求索出品，推理和写代码强，有深度思考与联网搜索。", tags:["热门","推理强"] },
+  { name:"Kimi", cat:"chat", region:"cn", url:"https://www.kimi.com/",
+    desc:"月之暗面出品，擅长读长文档、整理资料和做研究。", tags:["长文档"] },
+  { name:"通义千问", cat:"chat", region:"cn", url:"https://tongyi.aliyun.com/",
+    desc:"阿里出品，办公文档、PPT 生成和阿里生态打通。", tags:["办公"] },
+  { name:"文心一言", cat:"chat", region:"cn", url:"https://yiyan.baidu.com/",
+    desc:"百度出品，中文理解好，整合百度搜索与生态。", tags:["中文"] },
+  { name:"ChatGPT", cat:"chat", region:"global", url:"https://chatgpt.com/",
+    desc:"OpenAI 出品，综合能力强，写作、分析、生成图片都能做。", tags:["热门","综合"] },
+  { name:"Claude", cat:"chat", region:"global", url:"https://claude.ai/",
+    desc:"Anthropic 出品，长文写作、文档分析和代码处理出色。", tags:["长文","代码"] },
+  { name:"Gemini", cat:"chat", region:"global", url:"https://gemini.google.com/",
+    desc:"Google 出品，多模态理解强，整合搜索与办公套件。", tags:["多模态"] },
+
+  // ---- AI 绘图 ----
+  { name:"即梦AI", cat:"image", region:"cn", url:"https://jimeng.jianying.com/",
+    desc:"剪映团队出品，中文提示词友好，生图生视频一站搞定。", tags:["热门","中文友好"] },
+  { name:"LiblibAI", cat:"image", region:"cn", url:"https://www.liblib.art/",
+    desc:"国内大型 AI 绘画模型社区，可在线选模型出图。", tags:["模型社区"] },
+  { name:"Midjourney", cat:"image", region:"global", url:"https://www.midjourney.com/",
+    desc:"高审美图像生成代表，海报、概念图、封面质感稳定。", tags:["热门","高质感"] },
+  { name:"Ideogram", cat:"image", region:"global", url:"https://ideogram.ai/",
+    desc:"擅长在图片里生成清晰文字，做海报和 Logo 常用。", tags:["文字排版"] },
+
+  // ---- AI 视频 ----
+  { name:"可灵AI", cat:"video", region:"cn", url:"https://kling.ai/",
+    desc:"快手出品，文生视频、图生视频，镜头和人物一致性好。", tags:["热门","短视频"] },
+  { name:"剪映", cat:"video", region:"cn", url:"https://www.jianying.com/",
+    desc:"抖音官方剪辑工具，AI 配音、图文成片、字幕一条龙。", tags:["剪辑","配音"] },
+  { name:"Runway", cat:"video", region:"global", url:"https://runwayml.com/",
+    desc:"专业 AI 视频生成与编辑平台，广告片和影视预演常用。", tags:["专业"] },
+  { name:"Pika", cat:"video", region:"global", url:"https://pika.art/",
+    desc:"上手门槛低的文生视频工具，出片快，适合验证创意。", tags:["易上手"] },
+
+  // ---- AI 编程 ----
+  { name:"通义灵码", cat:"code", region:"cn", url:"https://lingma.aliyun.com/",
+    desc:"阿里云智能编码助手，插件装进 VS Code / JetBrains。", tags:["中文友好","插件"] },
+  { name:"Trae", cat:"code", region:"global", url:"https://www.trae.ai/",
+    desc:"字节跳动推出的 AI 编程环境，用法接近 Cursor。", tags:["编辑器"] },
+  { name:"Cursor", cat:"code", region:"global", url:"https://cursor.com/",
+    desc:"AI 原生代码编辑器，跨文件改代码、对话式开发。", tags:["热门","编辑器"] },
+  { name:"GitHub Copilot", cat:"code", region:"global", url:"https://github.com/features/copilot",
+    desc:"GitHub 官方编程助手，生态最完整，不挑编辑器。", tags:["插件","生态全"] },
+
+  // ---- AI 音频 ----
+  { name:"海绵音乐", cat:"audio", region:"cn", url:"https://www.haimian.com/",
+    desc:"字节出品 AI 写歌工具，中文歌词友好。", tags:["写歌","中文"] },
+  { name:"Suno", cat:"audio", region:"global", url:"https://suno.com/",
+    desc:"一句话生成带人声和歌词的完整歌曲。", tags:["热门","写歌"] },
+  { name:"ElevenLabs", cat:"audio", region:"global", url:"https://elevenlabs.io/",
+    desc:"高质量 AI 配音与声音克隆，多语种情绪自然。", tags:["配音","克隆"] },
+
+  // ---- 搜索办公 ----
+  { name:"秘塔AI搜索", cat:"search", region:"cn", url:"https://metaso.cn/",
+    desc:"无广告 AI 搜索，回答带引用来源，学术检索好用。", tags:["热门","带出处"] },
+  { name:"秘塔写作猫", cat:"search", region:"cn", url:"https://xiezuocat.com/",
+    desc:"中文写作校对，纠错别字、语病和标点。", tags:["校对"] },
+  { name:"Perplexity", cat:"search", region:"global", url:"https://www.perplexity.ai/",
+    desc:"AI 搜索引擎，实时联网，引用来源清晰。", tags:["带出处","调研"] }
+];
+
+/* ============================================================
+   以下为页面逻辑，一般不用改
+   ============================================================ */
+(function(){
+  "use strict";
+  var COLORS = ["#4ade80","#7dd3fc","#fbbf24","#f472b6","#a78bfa","#34d399","#fb923c","#60a5fa"];
+  var ICONS = {
+    chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/>',
+    image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 4-4 4 4"/>',
+    video:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+    code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+    audio:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'
+  };
+  var state = { cat:"all", region:"all", q:"" };
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function hostOf(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch(e){return url;}}
+  function countBy(cat){return TOOLS.filter(function(t){return t.cat===cat;}).length;}
+
+  /* 广告位渲染 */
+  document.querySelectorAll("[data-ad]").forEach(function(el){
+    var cfg = AD_CONFIG[el.getAttribute("data-ad")] || {};
+    if (cfg.img) {
+      var img = '<img src="'+esc(cfg.img)+'" alt="'+esc(cfg.alt||"广告")+'" loading="lazy">';
+      el.innerHTML = cfg.link
+        ? '<a href="'+esc(cfg.link)+'" target="_blank" rel="noopener sponsored">'+img+'</a>'
+        : img;
+      el.style.borderStyle = "solid";
+      el.style.background = "none";
+    } else {
+      el.innerHTML = '<div><div class="ad-tag">广告 AD</div>'
+        + '<div class="ad-size">'+esc(cfg.size||"")+'</div>'
+        + '<div class="ad-note">'+esc(cfg.note||"广告位")+' · 在 AD_CONFIG 中填入图片与链接</div></div>';
+    }
+  });
+
+  /* 顶栏与侧栏分类 */
+  var topNav = document.getElementById("topNav");
+  var sideCats = document.getElementById("sideCats");
+  CATEGORIES.forEach(function(c){
+    var a = document.createElement("a");
+    a.href = "#cat-"+c.id; a.textContent = c.name;
+    a.addEventListener("click",function(){ setCat("all"); });
+    topNav.appendChild(a);
+    var li = document.createElement("li");
+    li.innerHTML = '<a href="#cat-'+c.id+'"><span>'+esc(c.name)+'</span><span class="cnt">'+countBy(c.id)+' 个</span></a>';
+    li.querySelector("a").addEventListener("click",function(){ setCat("all"); });
+    sideCats.appendChild(li);
+  });
+
+  /* 筛选 chips */
+  var chipsBox = document.getElementById("catChips");
+  function chip(label, pressed, onClick, count){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.setAttribute("aria-pressed", pressed ? "true" : "false");
+    b.innerHTML = esc(label) + (count!=null ? '<span class="n">'+count+'</span>' : "");
+    b.addEventListener("click", onClick);
+    return b;
+  }
+  function renderChips(){
+    chipsBox.innerHTML = "";
+    chipsBox.appendChild(chip("全部", state.cat==="all", function(){ setCat("all"); }, TOOLS.length));
+    CATEGORIES.forEach(function(c){
+      chipsBox.appendChild(chip(c.name, state.cat===c.id, function(){ setCat(c.id); }, countBy(c.id)));
+    });
+    var region = document.createElement("span");
+    region.className = "region";
+    region.appendChild(chip("国内", state.region==="cn", function(){ setRegion(state.region==="cn"?"all":"cn"); }));
+    region.appendChild(chip("海外", state.region==="global", function(){ setRegion(state.region==="global"?"all":"global"); }));
+    chipsBox.appendChild(region);
+  }
+  function setCat(id){ state.cat = id; render(); }
+  function setRegion(r){ state.region = r; render(); }
+
+  /* 工具卡片与分类区块 */
+  var sectionsBox = document.getElementById("sections");
+  var emptyBox = document.getElementById("empty");
+
+  function matches(t){
+    if (state.cat!=="all" && t.cat!==state.cat) return false;
+    if (state.region!=="all" && t.region!==state.region) return false;
+    if (state.q) {
+      var hay = (t.name+" "+t.desc+" "+t.tags.join(" ")+" "+hostOf(t.url)).toLowerCase();
+      if (hay.indexOf(state.q.toLowerCase())===-1) return false;
+    }
+    return true;
+  }
+  function cardHTML(t, i){
+    var initial = t.name.replace(/[^A-Za-z\u4e00-\u9fa5]/g,"").charAt(0) || "A";
+    var tags = t.tags.map(function(tag){
+      return '<span class="tag'+(tag==="热门"?" hot":"")+'">'+esc(tag)+'</span>';
+    }).join("");
+    tags += '<span class="tag">'+(t.region==="cn"?"国内":"海外")+'</span>';
+    return '<a class="card" href="'+esc(t.url)+'" target="_blank" rel="noopener">'
+      + '<div class="card-top">'
+      +   '<span class="avatar" style="background:'+COLORS[i%COLORS.length]+'" aria-hidden="true">'+esc(initial)+'</span>'
+      +   '<div><h3>'+esc(t.name)+'</h3><div class="host">'+esc(hostOf(t.url))+'</div></div>'
+      + '</div>'
+      + '<p>'+esc(t.desc)+'</p>'
+      + '<div class="tags">'+tags+'</div>'
+      + '<span class="go">打开官网 →</span>'
+      + '</a>';
+  }
+  function render(){
+    renderChips();
+    var visible = 0, html = "", colorIdx = 0;
+    CATEGORIES.forEach(function(c, ci){
+      var list = TOOLS.filter(function(t){ return t.cat===c.id && matches(t); });
+      if (!list.length) return;
+      visible += list.length;
+      html += '<section class="cat" id="cat-'+c.id+'">'
+        + '<div class="cat-head">'
+        +   '<span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[c.id]||"")+'</svg></span>'
+        +   '<h2>'+esc(c.name)+'</h2><span class="desc">'+esc(c.desc)+'</span>'
+        +   '<span class="cnt">'+list.length+' 个工具</span>'
+        + '</div><div class="grid">'
+        + list.map(function(t){ return cardHTML(t, colorIdx++); }).join("")
+        + '</div></section>';
+      /* 第 2 个分类后插入一条信息流广告位（复用底部横幅配置展示占位） */
+      if (ci===1 && state.cat==="all" && !state.q) {
+        var cfg = AD_CONFIG.bottom || {};
+        html += cfg.img
+          ? '<div class="ad ad-feed"><a href="'+esc(cfg.link||"#")+'" target="_blank" rel="noopener sponsored"><img src="'+esc(cfg.img)+'" alt="'+esc(cfg.alt||"广告")+'" loading="lazy"></a></div>'
+          : '<div class="ad ad-feed" role="complementary" aria-label="广告位"><div><div class="ad-tag">广告 AD</div><div class="ad-size">728 × 90</div><div class="ad-note">信息流广告位 · 在 AD_CONFIG 中填入图片与链接</div></div></div>';
+      }
+    });
+    sectionsBox.innerHTML = html;
+    emptyBox.classList.toggle("show", visible===0);
+    document.getElementById("stats").innerHTML =
+      "共收录 <b>"+TOOLS.length+"</b> 个工具 · <b>"+CATEGORIES.length+"</b> 个分类"
+      + (visible!==TOOLS.length ? " · 当前显示 <b>"+visible+"</b> 个" : "");
+  }
+
+  /* 搜索 */
+  var input = document.getElementById("searchInput");
+  input.addEventListener("input", function(){ state.q = input.value.trim(); render(); });
+  document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    state.q = input.value.trim(); render();
+    document.getElementById("main").scrollIntoView({behavior:"smooth"});
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    state = { cat:"all", region:"all", q:"" }; input.value = ""; render();
+  });
+
+  /* 下载单文件代码 */
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    var clone = document.documentElement.cloneNode(true);
+    ["sections","catChips","topNav","sideCats","stats","footCount"].forEach(function(id){
+      var el = clone.querySelector("#"+id); if (el) el.innerHTML = "";
+    });
+    var empty = clone.querySelector("#empty");
+    if (empty) empty.classList.remove("show");
+    var code = "<!doctype html>\n" + clone.outerHTML;
+    var blob = new Blob([code], {type:"text/html;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  document.getElementById("footCount").textContent =
+    "收录 " + TOOLS.length + " 个工具 · " + CATEGORIES.length + " 个分类 · 5 处广告位";
+  render();
+})();
+</script>
+</body>
+</html>
